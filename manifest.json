@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "Live Stream Transcriber",
+  "description": "Real-time subtitles for Twitch (and other sites) - open source, no servers.",
+  "version": "1.0.0",
+  "permission": [
+    "activeTab",
+    "tabCapture",
+    "storage"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.twitch.tv/*"],
+      "js": ["content.js"],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ],
+  "icons": { "48": "icon.png" },
+  "web_accessible_resources": [
+    {
+      "resources": ["whisper.cpp.wasm", "vosk.wasm", "static/js/main.js"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
