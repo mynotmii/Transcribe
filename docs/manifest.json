@@ -1,0 +1,23 @@
+{
+  "manifest_version": 1,
+  "name": "Transcript bot",
+  "description": "",
+  "version": "0.0.1",
+  "permissions": [
+    "storage"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.discord.com/*"]
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
