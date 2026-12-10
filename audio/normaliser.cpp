@@ -46,12 +46,12 @@ std::vector<std::uint8_t> runFfmpeg(
   if (pid == 0){
     //child process
     dup2(in_pipe[0], STDIN_FILENO);
-    //dup2(in_pipe[0], STDIN_FILENO);
-    //dup2(in_pipe[0], STDIN_FILENO);
+    dup2(out_pipe[0], STDIN_FILENO);
+    dup2(err_pipe[0], STDIN_FILENO);
 
     close(in_pipe[0]), close(in_pipe[1]);
-    //close(in_pipe[0]), close(in_pipe[1]);
-    //close(in_pipe[0]), close(in_pipe[1]);
+    close(out_pipe[0]), close(out_pipe[1]);
+    close(err_pipe[0]), close(err_pipe[1]);
 
     std::vector<char*> argv;
     argv.reserv(args.size() + 2);
@@ -67,8 +67,8 @@ std::vector<std::uint8_t> runFfmpeg(
 
   //parent process
   close(in_pipe[0]);
-  //close(in_pipe[0]);
-  //close(in_pipe[0]);
+  close(out_pipe[0]);
+  close(err_pipe[0]);
 
   if (stdinData != nullptr && !stdinData->empty()) {
     std::size_t written = 0;
@@ -82,6 +82,8 @@ std::vector<std::uint8_t> runFfmpeg(
     }
   }
   close(in_pipe[1]);
+
+  std::vector<std::uint8_t>
 }
 }
 }
